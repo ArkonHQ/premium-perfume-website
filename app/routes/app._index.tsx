@@ -8,6 +8,7 @@ import { useFetcher } from "react-router";
 import { useAppBridge } from "@shopify/app-bridge-react";
 import { authenticate } from "../shopify.server";
 import { boundary } from "@shopify/shopify-app-react-router/server";
+import { HeroBanner } from "app/components/sections";
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
   await authenticate.admin(request);
@@ -144,8 +145,16 @@ export default function Index() {
   const generateProduct = () => fetcher.submit({}, { method: "POST" });
 
   return (
-    <s-page heading="Shopify app template">
-      <s-button slot="primary-action" onClick={generateProduct}>
+    <>
+      <HeroBanner
+        title="Welcome to the Perfume App"
+        description="Manage your store and fragrances."
+        buttonText="Get Started"
+        buttonLink="/products"
+        image="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1280&q=80"
+      />
+      <s-page heading="Shopify app template">
+        <s-button slot="primary-action" onClick={generateProduct}>
         Generate a product
       </s-button>
 
@@ -344,6 +353,7 @@ export default function Index() {
         </s-unordered-list>
       </s-section>
     </s-page>
+    </>
   );
 }
 
