@@ -48,7 +48,6 @@ export const Collection = ({
     hover: { backgroundColor: "rgba(0,0,0,0.2)", transition: { duration: 0.5 } }
   }
 
-  // Shared card content renderer
   const CardContent = ({
     image,
     imageTitle,
