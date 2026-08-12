@@ -18,12 +18,12 @@ export interface HeroBannerProps {
 
 const defaultSlides: HeroSlide[] = [
   {
-    image: '/hero-image.jpg',
+    image: '/hero-image-2.png',
     title: 'The memories that linger.',
     description: 'Fragrance crafted to become unforgettable.'
   },
   {
-    image: '/hero-image2.jpg',
+    image: '/hero-image-3.png',
     title: 'A scent worth remembering.',
     description: 'Crafted for moments that deserve to linger.',
   }
@@ -35,7 +35,7 @@ export const HeroBanner = ({ slides = defaultSlides, slideDuration = 5000 }: Her
   const containerRef = useRef<HTMLElement>(null);
   const activeRingRef = useRef<SVGCircleElement | null>(null);
 
-  
+
   const dragX = useMotionValue(0);
   const isAnimating = useRef(false);
 
@@ -47,7 +47,7 @@ export const HeroBanner = ({ slides = defaultSlides, slideDuration = 5000 }: Her
     if (isAnimating.current || slides.length <= 1) return;
     isAnimating.current = true;
     const width = containerRef.current?.offsetWidth || window.innerWidth;
-    
+
     animate(dragX, -width, {
       type: "spring",
       stiffness: 300,
@@ -64,7 +64,7 @@ export const HeroBanner = ({ slides = defaultSlides, slideDuration = 5000 }: Her
     if (isAnimating.current || slides.length <= 1) return;
     isAnimating.current = true;
     const width = containerRef.current?.offsetWidth || window.innerWidth;
-    
+
     animate(dragX, width, {
       type: "spring",
       stiffness: 300,
@@ -80,7 +80,7 @@ export const HeroBanner = ({ slides = defaultSlides, slideDuration = 5000 }: Her
   // Handle the SVG circle animation and autoplay
   useEffect(() => {
     if (!slides || slides.length <= 1) return;
-    
+
     const activeRing = ringRefs.current[current];
     if (!activeRing) {
       const timer = setInterval(goToNext, slideDuration);
@@ -107,11 +107,11 @@ export const HeroBanner = ({ slides = defaultSlides, slideDuration = 5000 }: Her
 
   const handleDotClick = (index: number) => {
     if (isAnimating.current || index === current || slides.length <= 1) return;
-    
+
     isAnimating.current = true;
     const difference = index - current;
     const width = containerRef.current?.offsetWidth || window.innerWidth;
-    
+
     animate(dragX, -width * difference, {
       type: "spring",
       stiffness: 300,
@@ -128,7 +128,7 @@ export const HeroBanner = ({ slides = defaultSlides, slideDuration = 5000 }: Her
     if (isAnimating.current || slides.length <= 1) return;
     const swipe = Math.abs(offset.x) * velocity.x;
     const swipeThreshold = 10000;
-    
+
     if (swipe < -swipeThreshold || offset.x < -75) {
       goToNext();
     } else if (swipe > swipeThreshold || offset.x > 75) {
@@ -140,7 +140,7 @@ export const HeroBanner = ({ slides = defaultSlides, slideDuration = 5000 }: Her
     if (activeRingRef.current && !isAnimating.current) {
       activeRingRef.current.style.animationPlayState = 'running';
     }
-    
+
   };
 
   if (!slides || slides.length === 0) {
@@ -152,17 +152,17 @@ export const HeroBanner = ({ slides = defaultSlides, slideDuration = 5000 }: Her
   const nextSlide = slides[getIndex(current + 1)];
 
   return (
-    <section 
+    <section
       ref={containerRef}
       className="relative flex flex-col items-center justify-end min-h-screen overflow-hidden bg-gray-900"
     >
-      
+
       {/* Seamless Infinite Slider Track */}
       <motion.div
         className="absolute inset-0 z-0 cursor-grab active:cursor-grabbing w-full h-full"
         onDragStart={() => {
-          if(ringRefs.current[current])
-          ringRefs.current[current]!.style.animationPlayState = 'paused';
+          if (ringRefs.current[current])
+            ringRefs.current[current]!.style.animationPlayState = 'paused';
         }}
         onDragEnd={handleDragEnd}
         drag={slides.length > 1 ? "x" : false}
@@ -248,10 +248,10 @@ export const HeroBanner = ({ slides = defaultSlides, slideDuration = 5000 }: Her
             `}
           </style>
           {slides.map((_, index) => (
-            <div 
+            <div
               key={index}
               onClick={() => handleDotClick(index)}
-              className="relative flex items-center justify-center w-10 h-10 cursor-pointer group" 
+              className="relative flex items-center justify-center w-10 h-10 cursor-pointer group"
             >
               <svg className="absolute inset-0 w-full h-full -rotate-90 pointer-events-none" viewBox="0 0 24 24">
                 <circle
@@ -268,7 +268,7 @@ export const HeroBanner = ({ slides = defaultSlides, slideDuration = 5000 }: Her
                 />
                 <circle
                   ref={(el) => {
-                     ringRefs.current[index] = el;
+                    ringRefs.current[index] = el;
                   }}
                   cx="12"
                   cy="12"
@@ -283,11 +283,11 @@ export const HeroBanner = ({ slides = defaultSlides, slideDuration = 5000 }: Her
                   )}
                 />
               </svg>
-              <div 
+              <div
                 className={cn(
                   "h-2 w-2 rounded-full transition-all duration-300",
                   current === index ? "bg-white scale-125" : "bg-white/50 group-hover:bg-white/80 group-hover:scale-110"
-                )} 
+                )}
               />
             </div>
           ))}

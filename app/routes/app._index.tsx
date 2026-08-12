@@ -8,7 +8,7 @@ import { useFetcher } from "react-router";
 import { useAppBridge } from "@shopify/app-bridge-react";
 import { authenticate } from "../shopify.server";
 import { boundary } from "@shopify/shopify-app-react-router/server";
-import { AnnouncementBar, HeroBanner } from "app/components/sections";
+import { AnnouncementBar, Collection, HeroBanner } from "app/components/sections";
 import { TopNav } from "app/components/navigation";
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
@@ -153,13 +153,23 @@ export default function Index() {
       />
       <TopNav />
       <HeroBanner
-        title="The memories that linger."
-        description="Fragrance crafted to become unforgettable."
         buttonText="Get Started"
         buttonLink="/products"
         image="hero-image.jpg"
       />
-      
+      <Collection 
+        title="Your Signature. Your Scent."
+        description="Some fragrances are worn. Others become part of who you are.
+        Explore our curated collection of exceptional scents and find the one that feels unmistakably yours."
+        leftImage="/leftImage.jpg"
+        leftImageUrl="/leftImage"
+        leftImageTitle="A Moment. A Memory. A Fragrance."
+        leftImageDescription="Discover the Stories Behind Our Scents"
+        rightImage="/rightImage.jpg"
+        rightImageUrl="/rightImage"
+        rightImageTitle="A New Season of Scent"
+        rightImageDescription="Discover Fragrances Crafted to Leave a Lasting Impression"
+      />
     </>
   );
 }
