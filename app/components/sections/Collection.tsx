@@ -28,16 +28,6 @@ export const Collection = ({
   rightImageDescription
 }: CollectionProps) => {
 
-  const lineVariants = {
-    rest: { scaleX: 0 },
-    hover: { scaleX: 1, transition: { duration: 0.6, ease: "easeOut" } }
-  }
-
-  const descVariants = {
-    rest: { opacity: 0, height: 0, marginTop: 0 },
-    hover: { opacity: 1, height: "auto", marginTop: 8, transition: { duration: 0.4, ease: "easeOut" } }
-  }
-
   const imageHoverVariants = {
     rest: { scale: 1 },
     hover: { scale: 1.06, transition: { duration: 0.9, ease: "easeOut" } }
@@ -63,7 +53,7 @@ export const Collection = ({
   }) => (
     <motion.a
       href={imageUrl}
-      className="flex flex-1 w-full h-full relative rounded-xl bg-neutral-900 overflow-hidden block"
+      className="flex flex-1 w-full h-full relative rounded-xl bg-neutral-900 overflow-hidden block group"
       initial="rest"
       whileHover="hover"
       animate="rest"
@@ -89,9 +79,8 @@ export const Collection = ({
       {/* Text overlay */}
       <div className="absolute inset-0 z-20 flex flex-col justify-end p-8">
         {/* Slide-up line on hover */}
-        <motion.div
-          variants={lineVariants}
-          className="w-full h-[2px] bg-white/60 mb-4 origin-left"
+        <div
+          className="w-full h-[2px] bg-white/60 mb-4 origin-left scale-x-100 md:scale-x-0 transition-transform duration-600 ease-out md:group-hover:scale-x-100"
         />
 
         {/* Title */}
@@ -106,12 +95,11 @@ export const Collection = ({
         </motion.h2>
 
         {/* Description */}
-        <motion.p
-          variants={descVariants}
-          className="text-white/90 text-base md:text-lg font-['Cormorant_Garamond',_serif] overflow-hidden"
+        <p
+          className="text-white/90 text-base md:text-lg font-['Cormorant_Garamond',_serif] transition-all duration-500 ease-out opacity-100 translate-y-0 mt-2 md:opacity-0 md:translate-y-4 md:mt-0 md:group-hover:opacity-100 md:group-hover:translate-y-0 md:group-hover:mt-2"
         >
           {imageDescription}
-        </motion.p>
+        </p>
       </div>
     </motion.a>
   )

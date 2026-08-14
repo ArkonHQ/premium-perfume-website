@@ -113,7 +113,7 @@ export const CategoryCard = ({ title, image, href, index, description, itemCount
             transition={{ duration: 0.6, delay: index * 0.13 + 0.3 }}
           >
             <span
-              className="text-[10px] tracking-[0.3em] uppercase font-medium px-3 py-1 rounded-full border border-white/20 text-white/50 group-hover:border-[#c9a96e]/40 group-hover:text-[#c9a96e]/80 transition-all duration-500 backdrop-blur-sm"
+              className="text-[10px] tracking-[0.3em] uppercase font-medium px-3 py-1 rounded-full border border-white/20 text-white/50 md:group-hover:border-[#c9a96e]/40 md:group-hover:text-[#c9a96e]/80 transition-all duration-500 backdrop-blur-sm"
             >
               {itemCount}
             </span>
@@ -122,7 +122,7 @@ export const CategoryCard = ({ title, image, href, index, description, itemCount
 
         {/* Title */}
         <h3
-          className="text-white text-2xl md:text-3xl mb-1 translate-y-3 group-hover:translate-y-0 transition-transform duration-500"
+          className="text-white text-2xl md:text-3xl mb-1 translate-y-0 md:translate-y-3 md:group-hover:translate-y-0 transition-transform duration-500"
           style={{ fontFamily: "'Cormorant Garamond', serif", fontStyle: "italic", letterSpacing: "0.02em", lineHeight: 1.1 }}
         >
           {title}
@@ -131,7 +131,7 @@ export const CategoryCard = ({ title, image, href, index, description, itemCount
         {/* Description */}
         {description && (
           <p
-            className="text-white/0 text-sm font-light max-h-0 overflow-hidden group-hover:text-white/60 group-hover:max-h-20 transition-all duration-500 mt-0 group-hover:mt-2"
+            className="text-white/60 text-sm font-light max-h-20 mt-2 md:max-h-0 md:text-white/0 md:mt-0 overflow-hidden md:group-hover:text-white/60 md:group-hover:max-h-20 md:group-hover:mt-2 transition-all duration-500"
             style={{ fontFamily: "'Inter', sans-serif", letterSpacing: "0.02em" }}
           >
             {description}
@@ -140,11 +140,11 @@ export const CategoryCard = ({ title, image, href, index, description, itemCount
 
         {/* Divider line */}
         <motion.div
-          className="w-0 group-hover:w-full h-[1px] bg-white/20 my-4 transition-all duration-700 ease-out"
+          className="w-full md:w-0 md:group-hover:w-full h-[1px] bg-white/20 my-4 transition-all duration-700 ease-out"
         />
 
         {/* CTA */}
-        <div className="flex items-center gap-3 opacity-0 translate-y-3 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500 delay-75">
+        <div className="flex items-center gap-3 opacity-100 translate-y-0 md:opacity-0 md:translate-y-3 md:group-hover:opacity-100 md:group-hover:translate-y-0 transition-all duration-500 delay-75">
           <span
             className="text-[11px] tracking-[0.3em] uppercase font-semibold text-[#c9a96e]"
             style={{ fontFamily: "'Inter', sans-serif" }}
@@ -153,7 +153,7 @@ export const CategoryCard = ({ title, image, href, index, description, itemCount
           </span>
           <div className="flex-1 h-[1px] bg-[#c9a96e]/40 max-w-[48px]" />
           <svg
-            className="w-4 h-4 text-[#c9a96e] translate-x-0 group-hover:translate-x-1 transition-transform duration-300"
+            className="w-4 h-4 text-[#c9a96e] translate-x-0 md:group-hover:translate-x-1 transition-transform duration-300"
             fill="none" stroke="currentColor" viewBox="0 0 24 24"
           >
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M17 8l4 4m0 0l-4 4m4-4H3" />

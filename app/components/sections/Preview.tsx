@@ -111,6 +111,7 @@ export const Preview = ({
                   transform: "translate(-50%, -50%)",
                 }}
                 onMouseEnter={() => setActiveIndex(index)}
+                onClick={() => setActiveIndex(index)}
               >
                 {/* Outer ripple rings */}
                 <span
