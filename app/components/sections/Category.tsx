@@ -15,7 +15,7 @@ export const Category = ({
   const sectionRef = useRef<HTMLElement>(null);
   const tickerRef = useRef<HTMLDivElement>(null);
 
-  /* ── Scroll-linked ticker ── */
+  /*  Scroll-linked ticker  */
   const { scrollYProgress } = useScroll({
     target: tickerRef,
     offset: ["start end", "end start"],
@@ -23,7 +23,7 @@ export const Category = ({
   const smoothProgress = useSpring(scrollYProgress, { damping: 50, stiffness: 25, mass: 1.5 });
   const xTransform = useTransform(smoothProgress, [0, 1], ["-12%", "0%"]);
 
-  /* ── Scroll parallax for section background ── */
+  /*  Scroll parallax for section background  */
   const { scrollYProgress: sectionProgress } = useScroll({
     target: sectionRef,
     offset: ["start end", "end start"],
@@ -32,7 +32,7 @@ export const Category = ({
 
   const repeatedOffers = Array(12).fill(offer);
 
-  /* ── Category metadata ── */
+  /*  Category metadata  */
   const categoryMeta = [
     { description: "Timeless masterpieces crafted for those who appreciate the extraordinary.", itemCount: "24 Fragrances" },
     { description: "Rich, smoky woods and precious oud resins from the heart of the Orient.", itemCount: "18 Fragrances" },
@@ -40,7 +40,7 @@ export const Category = ({
     { description: "Vibrant bursts of citrus and sea air for the free-spirited soul.", itemCount: "15 Fragrances" },
   ];
 
-  /* ── Header text variants ── */
+  /*  Header text variants  */
   const eyebrowVariants = {
     hidden: { opacity: 0, letterSpacing: "0.5em", y: 10 },
     visible: { opacity: 1, letterSpacing: "0.3em", y: 0, transition: { duration: 0.9, ease: "easeOut" } }
@@ -59,13 +59,13 @@ export const Category = ({
   return (
     <section ref={sectionRef} className="relative bg-[#080808] flex flex-col overflow-hidden">
 
-      {/* ── Subtle grain texture overlay ── */}
+      {/*  Subtle grain texture overlay  */}
       <div
         className="pointer-events-none absolute inset-0 z-0 opacity-[0.025]"
         style={{ backgroundImage: "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E\")" }}
       />
 
-      {/* ── Ambient radial glow ── */}
+      {/*  Ambient radial glow  */}
       <div
         className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[600px] z-0 opacity-40"
         style={{
@@ -73,9 +73,7 @@ export const Category = ({
         }}
       />
 
-      {/* ══════════════════════════════════════
-          TICKER TAPE
-      ══════════════════════════════════════ */}
+      {/* TICKER TAPE */}
       <div
         ref={tickerRef}
         className="relative w-full flex items-center overflow-hidden border-y border-white/8 py-4"
@@ -100,12 +98,10 @@ export const Category = ({
         </motion.div>
       </div>
 
-      {/* ══════════════════════════════════════
-          CATEGORIES SECTION
-      ══════════════════════════════════════ */}
+      {/*  CATEGORIES SECTION  */}
       <div className="relative z-10 max-w-[1400px] mx-auto px-5 md:px-10 w-full pt-20 pb-28">
 
-        {/* ── Section Header ── */}
+        {/*  Section Header */}
         <div className="flex flex-col md:flex-row md:items-end md:justify-between mb-16 gap-6">
 
           <div className="flex flex-col">
@@ -149,7 +145,7 @@ export const Category = ({
             </motion.h2>
           </div>
 
-          {/* Right side — subtitle + line */}
+          {/* subtitle */}
           <div className="flex flex-col md:items-end gap-4 md:max-w-xs">
             <motion.p
               variants={subtitleVariants}
@@ -186,21 +182,10 @@ export const Category = ({
           </div>
         </div>
 
-        {/* ══════════════════════════════════════
-            ASYMMETRIC EDITORIAL GRID
-        ══════════════════════════════════════ */}
-        {/*
-          ── GRID LAYOUT (12 cols) ──
-          Row 1 → Hero[7cols] | Card2[5cols]
-          Row 2 → Hero(continued)[7cols] | Card3[2.5cols] + Card4[2.5cols]
-          We achieve this with a CSS grid-rows trick:
-          - Outer: 12-col grid
-          - Hero: col-span-7 row-span-2
-          - Right column wrapper: col-span-5, contains an inner 2-row flex column
-        */}
+        {/*  ASYMMETRIC EDITORIAL GRID  */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-5" style={{ gridTemplateRows: "auto auto" }}>
 
-          {/* ── Hero Card (col 1-7, row 1-2) ── */}
+          {/*  Hero Card (col 1-7, row 1-2)  */}
           <div className="md:col-span-7 md:row-span-2 h-[500px] md:h-[720px]">
             {DEFAULT_CATEGORIES[0] && (
               <CategoryCard
@@ -216,7 +201,7 @@ export const Category = ({
             )}
           </div>
 
-          {/* ── Card 2 (col 8-12, row 1) ── */}
+          {/* Card 2 */}
           <div className="md:col-span-5 md:row-span-1 h-[380px] md:h-full">
             {DEFAULT_CATEGORIES[1] && (
               <CategoryCard
@@ -232,7 +217,7 @@ export const Category = ({
             )}
           </div>
 
-          {/* ── Cards 3 & 4 side-by-side in right column row 2 ── */}
+          {/*  Cards 3 & 4 side-by-side in right column row 2  */}
           <div className="md:col-span-5 md:row-span-1 grid grid-cols-2 gap-4 md:gap-5 h-[360px] md:h-full">
             {DEFAULT_CATEGORIES.slice(2, 4).map((cat, i) => (
               <CategoryCard
@@ -249,7 +234,7 @@ export const Category = ({
           </div>
         </div>
 
-        {/* ── Bottom CTA Row ── */}
+        {/*  Bottom CTA Row  */}
         <motion.div
           className="mt-14 flex flex-col sm:flex-row items-center justify-between gap-6 pt-8 border-t border-white/8"
           initial={{ opacity: 0, y: 20 }}
