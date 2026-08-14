@@ -24,8 +24,16 @@ export const SpecialOfferSection = ({
   products = []
 }: SpecialOfferSectionProps) => {
   return (
-    <div className="min-h-screen relative flex flex-col bg-black py-16">
-      <div className="flex flex-col h-full w-full max-w-7xl mx-auto px-4 md:px-8">
+    <div className="min-h-screen relative flex flex-col bg-[#0a0a0a] py-16 overflow-hidden">
+      
+      {/* Dark Background */}
+      <div className="absolute inset-0 z-0 pointer-events-none">
+        <div className="absolute top-[-20%] left-[-10%] w-[50%] h-[50%] rounded-full bg-neutral-800/20 blur-[150px]" />
+        <div className="absolute bottom-[-20%] right-[-10%] w-[50%] h-[50%] rounded-full bg-neutral-800/20 blur-[150px]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-transparent via-[#0a0a0a]/80 to-black" />
+      </div>
+
+      <div className="relative z-10 flex flex-col h-full w-full max-w-7xl mx-auto px-4 md:px-8">
         
         {/* Section heading */}
         <motion.div
