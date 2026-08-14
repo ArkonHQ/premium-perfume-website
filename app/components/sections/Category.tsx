@@ -38,6 +38,10 @@ export const Category = ({
     { description: "Rich, smoky woods and precious oud resins from the heart of the Orient.", itemCount: "18 Fragrances" },
     { description: "A garden of petals — delicate roses, jasmine, and lily of the valley.", itemCount: "21 Fragrances" },
     { description: "Vibrant bursts of citrus and sea air for the free-spirited soul.", itemCount: "15 Fragrances" },
+    { description: "Vibrant bursts of citrus and sea air for the free-spirited soul.", itemCount: "15 Fragrances" },
+    { description: "Vibrant bursts of citrus and sea air for the free-spirited soul.", itemCount: "15 Fragrances" },
+    { description: "Vibrant bursts of citrus and sea air for the free-spirited soul.", itemCount: "15 Fragrances" },
+
   ];
 
   /*  Header text variants  */
@@ -233,6 +237,24 @@ export const Category = ({
             ))}
           </div>
         </div>
+
+        {/* Remaining Categories */}
+        {DEFAULT_CATEGORIES.length > 4 && (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5 mt-4 md:mt-5 h-[auto] md:h-[380px]">
+            {DEFAULT_CATEGORIES.slice(4).map((cat, i) => (
+              <CategoryCard
+                key={cat.id}
+                id={cat.id}
+                title={cat.title}
+                image={cat.image}
+                href={cat.href}
+                index={i + 4}
+                description={categoryMeta[i + 4]?.description}
+                itemCount={categoryMeta[i + 4]?.itemCount}
+              />
+            ))}
+          </div>
+        )}
 
         {/*  Bottom CTA Row  */}
         <motion.div

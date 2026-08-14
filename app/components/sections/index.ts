@@ -7,3 +7,5 @@ export * from './Collection'
 export * from './SpecialOffer'
 
 export * from './Category'
+
+export * from './Preview'

@@ -22,5 +22,23 @@ export const DEFAULT_CATEGORIES = [
     title: "Fresh & Citrus",
     image: "./category/6753234.jpg",
     href: "/collections/fresh"
-  }
+  },
+  {
+    id: 5,
+    title: "Amber & Spices",
+    image: "./category/128126.jpg",
+    href: "/collections/incense"
+  },
+  {
+    id: 6,
+    title: "Gourmand Delights",
+    image: "./category/148388.jpg",
+    href: "/collections/gourmand"
+  },
+  {
+    id: 7,
+    title: "Niche Treasures",
+    image: "./category/2150721387.jpg",
+    href: "/collections/niche"
+  },
 ];

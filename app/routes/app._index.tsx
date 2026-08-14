@@ -8,7 +8,7 @@ import { useFetcher } from "react-router";
 import { useAppBridge } from "@shopify/app-bridge-react";
 import { authenticate } from "../shopify.server";
 import { boundary } from "@shopify/shopify-app-react-router/server";
-import { AnnouncementBar, Category, Collection, HeroBanner, SpecialOfferSection } from "app/components/sections";
+import { AnnouncementBar, Category, Collection, HeroBanner, Preview, SpecialOfferSection } from "app/components/sections";
 import { TopNav } from "app/components/navigation";
 import { DUMMY_PRODUCTS } from "app/constants/products";
 
@@ -161,7 +161,7 @@ export default function Index() {
       <Collection 
         title="Your Signature. Your Scent."
         description="Some fragrances are worn. Others become part of who you are.
-        Explore our curated collection of exceptional scents and find the one that feels unmistakably yours."
+         Explore our curated collection of exceptional scents and find the one that feels unmistakably yours."
         leftImage="/leftImage.jpg"
         leftImageUrl="/leftImage"
         leftImageTitle="A Moment. A Memory. A Fragrance."
@@ -178,6 +178,7 @@ export default function Index() {
       />
 
       <Category />
+      <Preview />
     </>
   );
 }

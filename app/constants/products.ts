@@ -62,5 +62,13 @@ export const DUMMY_PRODUCTS = [
     image: "/products/1387312.jpg",
     price: "$145.00",
     url: "/products/midnight-oud"
+  },
+  {
+    id: "8",
+    title: "Midnight Oud",
+    description: "A rich, woody scent with hints of rare spices.",
+    image: "/products/11640.jpg",
+    price: "$145.00",
+    url: "/products/midnight-oud"
   }
 ];
