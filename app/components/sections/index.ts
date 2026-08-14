@@ -4,4 +4,6 @@ export * from './AnnouncementBar'
 
 export * from './Collection'
 
-export * from './SpecialOfferSection'
+export * from './SpecialOffer'
+
+export * from './Category'

@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { EyeIcon, ShoppingCartIcon } from "lucide-react";
 import { Link } from "react-router";
 
 interface ProductCardProps {
@@ -65,6 +66,24 @@ export const ProductCard = ({
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 1.2, ease: easing }}
         />
+
+        {/* Floating Action Icons */}
+        <div className="absolute inset-0 z-30 pointer-events-none p-4">
+          <motion.div 
+            className="flex flex-col gap-3 items-end absolute right-4 top-4 pointer-events-auto"
+            variants={{
+              rest: { opacity: 0, x: 10 },
+              hover: { opacity: 1, x: 0, transition: { duration: 0.4, ease: easing } }
+            }}
+          >
+            <div className="bg-white hover:bg-gray-100 p-2.5 rounded-full text-black cursor-pointer shadow-[0_4px_12px_rgba(0,0,0,0.15)] transition-all hover:scale-110">
+              <ShoppingCartIcon className="w-5 h-5" strokeWidth={2} />
+            </div>
+            <div className="bg-white hover:bg-gray-100 p-2.5 rounded-full text-black cursor-pointer shadow-[0_4px_12px_rgba(0,0,0,0.15)] transition-all hover:scale-110">
+              <EyeIcon className="w-5 h-5" strokeWidth={2} />
+            </div>
+          </motion.div>
+        </div>
 
         {/* Gradient Overlay */}
         <motion.div variants={overlayVariants} className="absolute inset-0 z-10" />

@@ -8,7 +8,7 @@ import { useFetcher } from "react-router";
 import { useAppBridge } from "@shopify/app-bridge-react";
 import { authenticate } from "../shopify.server";
 import { boundary } from "@shopify/shopify-app-react-router/server";
-import { AnnouncementBar, Collection, HeroBanner, SpecialOfferSection } from "app/components/sections";
+import { AnnouncementBar, Category, Collection, HeroBanner, SpecialOfferSection } from "app/components/sections";
 import { TopNav } from "app/components/navigation";
 import { DUMMY_PRODUCTS } from "app/constants/products";
 
@@ -176,6 +176,8 @@ export default function Index() {
         description="Choose your signature fragrance and discover another at 60% off."
         products={DUMMY_PRODUCTS}
       />
+
+      <Category />
     </>
   );
 }
